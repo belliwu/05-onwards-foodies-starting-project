@@ -41,7 +41,7 @@ export default function ImagePicker({ label, name }) {
               <img
                 src={pickedImage}
                 alt="The image is selected by the user"
-                fill
+                fill="true"
               />
             ) : (
               <p>No image picked yet.</p>

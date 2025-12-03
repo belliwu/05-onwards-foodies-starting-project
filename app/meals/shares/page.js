@@ -1,5 +1,6 @@
 import classes from "./page.module.css";
 import ImagePicker from "@/commponents/images/image-picker";
+import { shareMeal } from "@/lib/actions";
 
 export default function ShareMealPage() {
   return (
@@ -11,26 +12,26 @@ export default function ShareMealPage() {
         <p>Or any other meal you feel needs sharing!</p>
       </header>
       <main className={classes.main}>
-        <form className={classes.form}>
+        <form className={classes.form} action={shareMeal}>
           <div className={classes.row}>
-            <p>
+            <div>
               <label htmlFor="name">Your name</label>
               <input type="text" id="name" name="name" required />
-            </p>
-            <p>
+            </div>
+            <div>
               <label htmlFor="email">Your email</label>
               <input type="email" id="email" name="email" required />
-            </p>
+            </div>
           </div>
-          <p>
+          <div>
             <label htmlFor="title">Title</label>
             <input type="text" id="title" name="title" required />
-          </p>
-          <p>
+          </div>
+          <div>
             <label htmlFor="summary">Short Summary</label>
             <input type="text" id="summary" name="summary" required />
-          </p>
-          <p>
+          </div>
+          <div>
             <label htmlFor="instructions">Instructions</label>
             <textarea
               id="instructions"
@@ -38,11 +39,11 @@ export default function ShareMealPage() {
               rows="10"
               required
             ></textarea>
-          </p>
-          <ImagePicker />
-          <p className={classes.actions}>
+          </div>
+          <ImagePicker label="Your Image" name="image" />
+          <div className={classes.actions}>
             <button type="submit">Share Meal</button>
-          </p>
+          </div>
         </form>
       </main>
     </>
