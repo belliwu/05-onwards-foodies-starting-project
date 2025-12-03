@@ -21,7 +21,6 @@ export default function Home() {
         </div>
       </header>
       <main>
-        {" "}
         <section className={classes.section}>
           <h2>How it works</h2>
           <p>
