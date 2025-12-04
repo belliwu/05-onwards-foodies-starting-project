@@ -6,7 +6,7 @@ import { Suspense } from "react";
 
 export default async function MealsPage() {
   async function Meals() {
-    const meals = await getAllMeals(); // ✅ 使用 await
+    const meals = await getAllMeals();
     return <MealsGrid meals={meals} />;
   }
 

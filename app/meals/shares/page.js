@@ -1,6 +1,7 @@
 import classes from "./page.module.css";
 import ImagePicker from "@/commponents/images/image-picker";
 import { shareMeal } from "@/lib/actions";
+import UseformSubmit from "@/commponents/meals/meals-form-submit";
 
 export default function ShareMealPage() {
   return (
@@ -42,7 +43,7 @@ export default function ShareMealPage() {
           </div>
           <ImagePicker label="Your Image" name="image" />
           <div className={classes.actions}>
-            <button type="submit">Share Meal</button>
+            <UseformSubmit />
           </div>
         </form>
       </main>

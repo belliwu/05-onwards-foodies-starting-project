@@ -7,8 +7,8 @@ export default function MealItem({ title, slug, image, summary, creator }) {
   return (
     <article className={classes.meal}>
       <header>
-        <div className={classes.image}>
-          <Image src={image} alt={title} fill />
+        <div className={`${classes.image} relative w-full aspect-[4/3]`}>
+          <Image src={image} alt={title} fill priority />
         </div>
         <div className={classes.headerText}>
           <h2>{title}</h2>
