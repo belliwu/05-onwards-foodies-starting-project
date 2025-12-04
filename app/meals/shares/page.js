@@ -1,9 +1,14 @@
+"use client";
+
 import classes from "./page.module.css";
 import ImagePicker from "@/commponents/images/image-picker";
 import { shareMeal } from "@/lib/actions";
 import UseformSubmit from "@/commponents/meals/meals-form-submit";
+import { useFormState } from "react-dom";
 
 export default function ShareMealPage() {
+  const [state, formAction] = useFormState(shareMeal, { message: null });
+
   return (
     <>
       <header className={classes.header}>
@@ -13,7 +18,7 @@ export default function ShareMealPage() {
         <p>Or any other meal you feel needs sharing!</p>
       </header>
       <main className={classes.main}>
-        <form className={classes.form} action={shareMeal}>
+        <form className={classes.form} action={formAction}>
           <div className={classes.row}>
             <div>
               <label htmlFor="name">Your name</label>
@@ -21,7 +26,7 @@ export default function ShareMealPage() {
             </div>
             <div>
               <label htmlFor="email">Your email</label>
-              <input type="email" id="email" name="email" required />
+              <input type="email" id="email" name="email" />
             </div>
           </div>
           <div>
@@ -42,6 +47,7 @@ export default function ShareMealPage() {
             ></textarea>
           </div>
           <ImagePicker label="Your Image" name="image" />
+          state.message && (<p>{state.message}</p>)
           <div className={classes.actions}>
             <UseformSubmit />
           </div>
